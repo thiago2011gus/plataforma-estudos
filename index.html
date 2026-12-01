@@ -4303,13 +4303,14 @@ function suggestStudyMusicAlbum(){
  const pool=STUDY_MUSIC_RECOMMENDATIONS.filter(x=>!seen.has((x.title+'|'+x.artist).toLocaleLowerCase('pt-BR')));
  let ranked=pool.map(x=>{const tags=(x.tags||[]).map(t=>t.toLocaleLowerCase('pt-BR'));let score=0;if(artistSeed&&tags.some(t=>artistSeed.includes(t)||t.includes(artistSeed)))score+=5;if(titleSeed&&tags.some(t=>titleSeed.includes(t)||t.includes(titleSeed)))score+=3;for(const old of history){const a=String(old.artist||'').toLocaleLowerCase('pt-BR');if(a&&tags.some(t=>a.includes(t)||t.includes(a)))score+=Math.max(0,Number(old.rating)||3)/5}return {item:x,score}});
  if(seed)ranked.sort((a,b)=>b.score-a.score);
- const maxScore=ranked[0]?.score||0;
- let candidates=ranked.filter(x=>maxScore>0?x.score===maxScore:true);
- if(!candidates.length){box.innerHTML='<div class="music-recommendation-empty">Você já registrou todos os álbuns desta seleção. Continue adicionando discos para ampliar suas recomendações.</div>';return}
- const last=box.dataset.lastRecommendation||'';
- if(candidates.length>1)candidates=candidates.filter(x=>x.item.title+'|'+x.item.artist!==last);
- if(!candidates.length)candidates=ranked.filter(x=>x.score===maxScore);
- const pick=candidates[Math.floor(Math.random()*candidates.length)].item;box.dataset.lastRecommendation=pick.title+'|'+pick.artist;
+ if(!ranked.length){box.innerHTML='<div class="music-recommendation-empty">Você já registrou todos os álbuns desta seleção. Continue adicionando discos para ampliar suas recomendações.</div>';return}
+ const last=(box.dataset.lastRecommendation||'').toLocaleLowerCase('pt-BR');
+ let alternatives=ranked.filter(x=>(x.item.title+'|'+x.item.artist).toLocaleLowerCase('pt-BR')!==last);
+ if(!alternatives.length)alternatives=ranked;
+ const bestScore=alternatives[0]?.score||0;
+ let candidates=alternatives.filter(x=>!seed||bestScore===0?true:x.score===bestScore);
+ if(!candidates.length)candidates=alternatives;
+ const pick=candidates[Math.floor(Math.random()*candidates.length)].item;box.dataset.lastRecommendation=(pick.title+'|'+pick.artist).toLocaleLowerCase('pt-BR');
  let reason=seed?'Como ponto de partida, considerei seu histórico — especialmente “'+seed.title+'”, de '+seed.artist+'. ':'Como seu diário ainda tem poucos registros, esta é uma sugestão inicial para explorar álbuns completos. ';
  reason+=pick.why;
  const q=encodeURIComponent(pick.title+' '+pick.artist+' album');
