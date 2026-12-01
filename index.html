@@ -1265,6 +1265,10 @@ function totalStats(){
 function renderDashboard(){
   renderDashboardPlan();
   renderGamification();
+  const studyLog=getStudyLog(),todayKey=localDateKey();
+  const todayStudySeconds=studyLog.filter(x=>x.date===todayKey).reduce((sum,x)=>sum+Number(x.seconds||0),0);
+  const dashStudy=document.getElementById('dashStudy');
+  if(dashStudy)dashStudy.textContent=formatHours(todayStudySeconds);
   const st=totalStats();
   document.getElementById('dashProgress').textContent=st.pct+'%';
   const dueReviewTotal=getWrongQuestions().filter(q=>!q.dueDate||q.dueDate<=localDateKey(new Date())).length+getFlashcards().filter(c=>!c.dueDate||c.dueDate<=localDateKey(new Date())).length;
