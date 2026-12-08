@@ -611,6 +611,36 @@ body.dark .reading-bookshelf-plank{background:linear-gradient(180deg,#80684e 0%,
  .reading-feature-stars span{font-size:14px}
  .reading-feature-actions{grid-column:1/-1}
 }
+
+/* Estante compacta: lombadas como primeira camada, ficha só após seleção */
+.reading-bookshelf-row{display:flex;align-items:flex-end;justify-content:center;gap:8px;padding:16px 12px 0;min-height:205px;flex-wrap:nowrap}
+.reading-shelf-book{display:flex;flex:0 1 66px;align-items:flex-end;justify-content:center;width:66px;max-width:66px;min-width:0;height:180px;padding:0;border:0;background:transparent;cursor:pointer}
+.reading-book-spine{position:relative;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;height:var(--spine-height,164px);padding:9px 5px 14px;overflow:hidden;border-radius:3px 4px 2px 2px;border:1px solid rgba(255,255,255,.24);box-shadow:inset 5px 0 8px rgba(0,0,0,.16),inset -3px 0 5px rgba(255,255,255,.10),3px 5px 7px rgba(48,34,20,.20);transition:transform .2s ease,box-shadow .2s ease;transform-origin:bottom center}
+.reading-shelf-book:nth-child(3n) .reading-book-spine{--spine-height:174px}
+.reading-shelf-book:nth-child(4n) .reading-book-spine{--spine-height:153px}
+.reading-shelf-book:nth-child(5n) .reading-book-spine{--spine-height:168px}
+.reading-book-spine-label{display:block;max-height:100%;max-width:100%;overflow:hidden;writing-mode:vertical-rl;transform:rotate(180deg);font-family:Georgia,serif;font-size:11px;font-weight:650;line-height:1.15;letter-spacing:.025em;text-align:left;color:rgba(255,255,255,.94);overflow-wrap:anywhere;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.reading-book-spine-mark{position:absolute;bottom:7px;left:22%;width:56%;height:2px;border-radius:2px;background:rgba(255,255,255,.48)}
+.reading-shelf-book:hover .reading-book-spine{transform:translateY(-7px);box-shadow:inset 5px 0 8px rgba(0,0,0,.16),inset -3px 0 5px rgba(255,255,255,.10),4px 9px 11px rgba(48,34,20,.25)}
+.reading-shelf-book.is-selected .reading-book-spine{transform:translateY(-7px);outline:2px solid #b38a58;outline-offset:2px}
+.reading-shelf-book:focus-visible{outline:2px solid #8a6846;outline-offset:4px;border-radius:5px}
+.reading-bookshelf-plank{margin-top:1px;margin-bottom:13px}
+.reading-shelf-instruction{display:flex;flex-direction:column;align-items:center;gap:5px;margin:18px 0 24px;padding:19px 12px;border:1px dashed var(--line);border-radius:13px;background:var(--surface);text-align:center;color:var(--text)}
+.reading-shelf-instruction span{font-family:Georgia,serif;font-size:17px}
+.reading-shelf-instruction small{font-size:10px;color:var(--muted)}
+.reading-feature-card{animation:readingFeatureReveal .28s ease both}
+@keyframes readingFeatureReveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:680px){
+ .reading-library-wall{padding:16px 8px 7px}
+ .reading-bookshelf-row{gap:5px;padding:12px 2px 0;min-height:173px;overflow-x:auto;justify-content:flex-start;scrollbar-width:thin}
+ .reading-shelf-book{flex:0 0 43px;width:43px;max-width:43px;height:153px}
+ .reading-book-spine{height:var(--spine-height,139px);padding:7px 3px 12px}
+ .reading-shelf-book:nth-child(3n) .reading-book-spine{--spine-height:147px}
+ .reading-shelf-book:nth-child(4n) .reading-book-spine{--spine-height:130px}
+ .reading-book-spine-label{font-size:9px}
+ .reading-bookshelf-plank{margin-top:0;margin-bottom:10px}
+ .reading-feature-card{grid-template-columns:94px minmax(0,1fr)}
+}
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -2313,7 +2343,7 @@ function renderReadings(){
  if(m)m.innerHTML='<div class="reading-stat"><div class="reading-stat-label">Lendo agora</div><div class="reading-stat-value">'+active+'</div></div><div class="reading-stat"><div class="reading-stat-label">Concluídos</div><div class="reading-stat-value">'+done+'</div></div><div class="reading-stat"><div class="reading-stat-label">Páginas no rastreador</div><div class="reading-stat-value">'+pages+'</div></div><div class="reading-stat"><div class="reading-stat-label">Tempo de leitura</div><div class="reading-stat-value">'+readingDurationLabel(readingSeconds)+'</div></div><div class="reading-stat"><div class="reading-stat-label">Biblioteca</div><div class="reading-stat-value">'+all.length+'</div></div>';
  renderReadingInsights(all);
  populateReadingCategoryFilter();renderReadingSessionTimer();renderReadingSessionHistory();
- const query=(document.getElementById('readingSearch')?.value||'').trim().toLocaleLowerCase('pt-BR'),category=document.getElementById('readingCategoryFilter')?.value||'',sort=document.getElementById('readingSort')?.value||'edited-desc';
+ const query=(document.getElementById('readingSearch')?.value||'').trim().toLocaleLowerCase('pt-BR'),category=document.getElementById('readingCategoryFilter')?.value||'',sort=document.getElementById('readingSort')?.value||'author';
  let list=all.filter(r=>(readingFilter==='all'||r.status===readingFilter)&&(!category||r.category===category)&&(!query||[r.title,r.author,r.authorCountry,r.authorState,r.category,r.collection].some(v=>String(v||'').toLocaleLowerCase('pt-BR').includes(query))));
  list.sort((a,b)=>{
   if(sort==='author')return String(a.author||'').trim().localeCompare(String(b.author||'').trim(),'pt-BR',{sensitivity:'base'})||String(a.title||'').localeCompare(String(b.title||''),'pt-BR',{sensitivity:'base'});
@@ -2332,37 +2362,45 @@ function renderReadings(){
   return;
  }
  const priorSelected=g.dataset.selectedBookId||'';
- const selected=list.find(r=>String(r.id)===priorSelected)||list[0];
- g.dataset.selectedBookId=String(selected.id);
+ const selected=priorSelected?list.find(r=>String(r.id)===priorSelected)||null:null;
+ if(!selected)g.dataset.selectedBookId='';
  const statusLabels={want:'Quero ler',reading:'Lendo',paused:'Pausado',done:'Concluído'};
  const tones=['reading-book-tone-1','reading-book-tone-2','reading-book-tone-3','reading-book-tone-4','reading-book-tone-5','reading-book-tone-6'];
  const makeShelfBook=(r,index)=>{
-  const id=escapeHtml(String(r.id)),title=String(r.title||'Livro sem título'),author=String(r.author||'Autor não informado'),cover=String(r.coverUrl||'').trim(),tone=tones[index%tones.length],status=statusLabels[r.status]||'Lendo';
-  const fallback='<div class="reading-shelf-fallback '+tone+'"><span>'+escapeHtml((r.category||'LEITURA').toLocaleUpperCase('pt-BR'))+'</span><strong>'+escapeHtml(title)+'</strong><small>'+escapeHtml(author)+'</small><i></i></div>';
-  const visual=fallback+(cover?'<img class="reading-shelf-cover-image" src="'+escapeHtml(cover)+'" alt="Capa de '+escapeHtml(title)+'" loading="lazy" onerror="this.remove()">':'');
-  return '<button type="button" class="reading-shelf-book'+(String(r.id)===String(selected.id)?' is-selected':'')+'" data-reading-id="'+id+'" onclick="selectReadingBook(this.dataset.readingId)" aria-pressed="'+(String(r.id)===String(selected.id)?'true':'false')+'" aria-label="Selecionar '+escapeHtml(title)+'">'+
-   '<span class="reading-shelf-book-object"><span class="reading-shelf-cover">'+visual+'</span><span class="reading-shelf-book-edge"></span></span>'+
-   '<span class="reading-shelf-book-title">'+escapeHtml(title)+'</span><span class="reading-shelf-book-author">'+escapeHtml(author)+'</span><span class="reading-shelf-book-status">'+escapeHtml(status)+'</span></button>';
+  const id=escapeHtml(String(r.id)),title=String(r.title||'Livro sem título'),tone=tones[index%tones.length],status=statusLabels[r.status]||'Lendo',chosen=!!selected&&String(r.id)===String(selected.id);
+  return '<button type="button" class="reading-shelf-book'+(chosen?' is-selected':'')+'" data-reading-id="'+id+'" onclick="selectReadingBook(this.dataset.readingId)" aria-pressed="'+(chosen?'true':'false')+'" aria-label="Abrir '+escapeHtml(title)+'" title="'+escapeHtml(title)+'">'+
+   '<span class="reading-book-spine '+tone+'"><span class="reading-book-spine-label">'+escapeHtml(title)+'</span><span class="reading-book-spine-mark" aria-hidden="true"></span></span></button>';
  };
  const shelves=[];
- for(let i=0;i<list.length;i+=4)shelves.push('<div class="reading-bookshelf-row">'+list.slice(i,i+4).map((r,j)=>makeShelfBook(r,i+j)).join('')+'</div><div class="reading-bookshelf-plank" aria-hidden="true"><span></span></div>');
- const p=readingProgress(selected),rating=Number(selected.rating)||0,id=escapeHtml(String(selected.id)),author=String(selected.author||'Autor não informado'),country=readingCountryLabel(selected),cover=String(selected.coverUrl||'').trim();
- const selectedFallback='<div class="reading-feature-cover-fallback">'+escapeHtml((selected.title||'L').slice(0,1).toUpperCase())+'</div>';
- const selectedCover=selectedFallback+(cover?'<img class="reading-feature-cover-image" src="'+escapeHtml(cover)+'" alt="Capa de '+escapeHtml(selected.title||'livro')+'" loading="lazy" onerror="this.remove()">':'');
- const progressLabel=selected.progressMode==='pages'?escapeHtml((selected.current||0)+' / '+(selected.total||0)+' páginas'):escapeHtml(selected.format==='Kindle'?(selected.kindlePage?'Pág. Kindle '+selected.kindlePage:'Kindle'):(selected.format||'Percentual'));
- const dates=(selected.startDate||selected.completionDate)?'<div class="reading-detail-line">'+(selected.startDate?'<span><b>Início</b> '+readingDateDisplay(selected.startDate)+'</span>':'')+(selected.completionDate?'<span><b>Término</b> '+readingDateDisplay(selected.completionDate)+'</span>':'')+'</div>':'';
- const authorPlace=country?'<div class="reading-detail-line"><span><b>Origem do autor</b> '+escapeHtml(country)+'</span></div>':'';
- const collectionInfo=selected.collection?'<div class="reading-detail-line"><span><b>Coleção / série</b> '+escapeHtml(selected.collection)+'</span></div>':'';
- const formatInfo='<div class="reading-detail-line"><span><b>Formato</b> '+escapeHtml(selected.format||'Não informado')+'</span><span><b>Categoria</b> '+escapeHtml(selected.category||'Outro')+'</span></div>';
- const notes=selected.notes?'<div class="reading-detail-notes">'+escapeHtml(selected.notes)+'</div>':'';
- g.innerHTML='<section class="reading-library-wall"><div class="reading-library-wall-head"><div><div class="reading-library-eyebrow">BIBLIOTECA PESSOAL</div><h3>Minha estante</h3><p>Escolha um livro na prateleira para ver sua ficha de leitura.</p></div><div class="reading-library-wall-count">'+list.length+' '+(list.length===1?'livro':'livros')+'</div></div>'+shelves.join('')+'</section>'+
-  '<section class="reading-feature-card"><div class="reading-feature-cover">'+selectedCover+'</div><div class="reading-feature-content"><div class="reading-feature-kicker">LIVRO SELECIONADO · '+escapeHtml(statusLabels[selected.status]||'Lendo').toLocaleUpperCase('pt-BR')+'</div><h3>'+escapeHtml(selected.title||'Livro sem título')+'</h3><div class="reading-feature-author">'+escapeHtml(author)+'</div><div class="reading-feature-rating">'+readingStarsHTML(rating,'reading-feature-stars')+'<span>'+(rating?rating+'/5':'Ainda sem avaliação')+'</span></div>'+
-  '<div class="reading-feature-category">'+escapeHtml(selected.category||'Outro')+(country?' · '+escapeHtml(country):'')+'</div>'+
-  '<div class="reading-feature-progress"><div class="reading-progress"><div style="width:'+p+'%"></div></div><div class="reading-progress-info"><span>'+p.toFixed(0)+'% lido</span><span>'+progressLabel+'</span></div></div>'+
-  (dates+collectionInfo+formatInfo)+notes+
-  '<div class="reading-feature-actions"><button class="btn btn-primary reading-session-shortcut" type="button" onclick="startReadingSessionForBook(&quot;'+id+'&quot;)">▶ Iniciar leitura</button><button class="btn btn-secondary" type="button" onclick="openReadingModal(&quot;'+id+'&quot;)">Editar livro</button><button class="small-btn" type="button" onclick="openReadingProgressModal(&quot;'+id+'&quot;)">Atualizar progresso</button><button class="small-btn" type="button" onclick="addReadingDiary(&quot;'+id+'&quot;)">+ Diário</button></div>'+
-  '</div></section>';
+ for(let i=0;i<list.length;i+=8)shelves.push('<div class="reading-bookshelf-row">'+list.slice(i,i+8).map((r,j)=>makeShelfBook(r,i+j)).join('')+'</div><div class="reading-bookshelf-plank" aria-hidden="true"><span></span></div>');
+ let detailMarkup='<div class="reading-shelf-instruction"><span>Escolha um livro na estante</span><small>Clique em uma lombada para abrir a capa e consultar as informações.</small></div>';
+ if(selected){
+  const p=readingProgress(selected),rating=Number(selected.rating)||0,id=escapeHtml(String(selected.id)),author=String(selected.author||'Autor não informado'),country=readingCountryLabel(selected),cover=String(selected.coverUrl||'').trim();
+  const fallback='<div class="reading-feature-cover-fallback">'+escapeHtml((selected.title||'L').slice(0,1).toUpperCase())+'</div>';
+  const selectedCover=fallback+(cover?'<img class="reading-feature-cover-image" src="'+escapeHtml(cover)+'" alt="Capa de '+escapeHtml(selected.title||'livro')+'" loading="lazy" onerror="this.remove()">':'');
+  const progressLabel=selected.progressMode==='pages'?escapeHtml((selected.current||0)+' / '+(selected.total||0)+' páginas'):escapeHtml(selected.format==='Kindle'?(selected.kindlePage?'Pág. Kindle '+selected.kindlePage:'Kindle'):(selected.format||'Percentual'));
+  const dates=(selected.startDate||selected.completionDate)?'<div class="reading-detail-line">'+(selected.startDate?'<span><b>Início</b> '+readingDateDisplay(selected.startDate)+'</span>':'')+(selected.completionDate?'<span><b>Término</b> '+readingDateDisplay(selected.completionDate)+'</span>':'')+'</div>':'';
+  const authorPlace=country?'<div class="reading-detail-line"><span><b>Origem do autor</b> '+escapeHtml(country)+'</span></div>':'';
+  const collectionInfo=selected.collection?'<div class="reading-detail-line"><span><b>Coleção / série</b> '+escapeHtml(selected.collection)+'</span></div>':'';
+  const formatInfo='<div class="reading-detail-line"><span><b>Formato</b> '+escapeHtml(selected.format||'Não informado')+'</span><span><b>Categoria</b> '+escapeHtml(selected.category||'Outro')+'</span></div>';
+  const notes=selected.notes?'<div class="reading-detail-notes">'+escapeHtml(selected.notes)+'</div>':'';
+  detailMarkup='<section class="reading-feature-card"><div class="reading-feature-cover">'+selectedCover+'</div><div class="reading-feature-content"><div class="reading-feature-kicker">LIVRO SELECIONADO · '+escapeHtml(statusLabels[selected.status]||'Lendo').toLocaleUpperCase('pt-BR')+'</div><h3>'+escapeHtml(selected.title||'Livro sem título')+'</h3><div class="reading-feature-author">'+escapeHtml(author)+'</div><div class="reading-feature-rating">'+readingStarsHTML(rating,'reading-feature-stars')+'<span>'+(rating?rating+'/5':'Ainda sem avaliação')+'</span></div>'+
+   '<div class="reading-feature-category">'+escapeHtml(selected.category||'Outro')+(country?' · '+escapeHtml(country):'')+'</div>'+
+   '<div class="reading-feature-progress"><div class="reading-progress"><div style="width:'+p+'%"></div></div><div class="reading-progress-info"><span>'+p.toFixed(0)+'% lido</span><span>'+progressLabel+'</span></div></div>'+
+   (dates+collectionInfo+formatInfo)+notes+
+   '<div class="reading-feature-actions"><button class="btn btn-primary reading-session-shortcut" type="button" onclick="startReadingSessionForBook(&quot;'+id+'&quot;)">▶ Iniciar leitura</button><button class="btn btn-secondary" type="button" onclick="openReadingModal(&quot;'+id+'&quot;)">Editar livro</button><button class="small-btn" type="button" onclick="openReadingProgressModal(&quot;'+id+'&quot;)">Atualizar progresso</button><button class="small-btn" type="button" onclick="addReadingDiary(&quot;'+id+'&quot;)">+ Diário</button></div>'+
+   '</div></section>';
+ }
+ g.innerHTML='<section class="reading-library-wall"><div class="reading-library-wall-head"><div><div class="reading-library-eyebrow">BIBLIOTECA PESSOAL</div><h3>Minha estante</h3><p>Os livros estão organizados por autor. Selecione uma lombada para abrir o livro.</p></div><div class="reading-library-wall-count">'+list.length+' '+(list.length===1?'livro':'livros')+'</div></div>'+shelves.join('')+'</section>'+detailMarkup;
 }
+function selectReadingBook(id){
+ const g=document.getElementById('readingGrid');if(!g)return;
+ g.dataset.selectedBookId=String(id||'');
+ renderReadings();
+ const feature=g.querySelector('.reading-feature-card');
+ if(feature)feature.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
 function selectReadingBook(id){
  const g=document.getElementById('readingGrid');if(!g)return;
  g.dataset.selectedBookId=String(id||'');
