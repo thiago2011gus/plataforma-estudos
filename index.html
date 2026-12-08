@@ -964,7 +964,7 @@ body.dark .reading-bookshelf-plank{background:linear-gradient(180deg,#80684e 0%,
     <div class="reading-library-toolbar">
       <label class="reading-search-label"><span>Buscar na biblioteca</span><input id="readingSearch" type="search" placeholder="Título, autor, país..." oninput="renderReadings()"></label>
       <label><span>Categoria</span><select id="readingCategoryFilter" onchange="renderReadings()"><option value="">Todas as categorias</option></select></label>
-      <label><span>Ordenar por</span><select id="readingSort" onchange="renderReadings()"><option value="edited-desc" selected>Editados recentemente</option><option value="added-desc">Adicionados recentemente</option><option value="title">Título (A–Z)</option><option value="rating-desc">Melhor avaliados</option><option value="start-desc">Data de início</option><option value="finish-desc">Data de término</option><option value="progress-desc">Progresso</option></select></label>
+      <label><span>Ordenar por</span><select id="readingSort" onchange="renderReadings()"><option value="author" selected>Autor (A–Z)</option><option value="edited-desc">Editados recentemente</option><option value="added-desc">Adicionados recentemente</option><option value="title">Título (A–Z)</option><option value="rating-desc">Melhor avaliados</option><option value="start-desc">Data de início</option><option value="finish-desc">Data de término</option><option value="progress-desc">Progresso</option></select></label>
       <div id="readingLibraryCount" class="reading-library-count"></div>
     </div>
     <div class="reading-grid" id="readingGrid"></div>
@@ -2316,8 +2316,9 @@ function renderReadings(){
  const query=(document.getElementById('readingSearch')?.value||'').trim().toLocaleLowerCase('pt-BR'),category=document.getElementById('readingCategoryFilter')?.value||'',sort=document.getElementById('readingSort')?.value||'edited-desc';
  let list=all.filter(r=>(readingFilter==='all'||r.status===readingFilter)&&(!category||r.category===category)&&(!query||[r.title,r.author,r.authorCountry,r.authorState,r.category,r.collection].some(v=>String(v||'').toLocaleLowerCase('pt-BR').includes(query))));
  list.sort((a,b)=>{
+  if(sort==='author')return String(a.author||'').trim().localeCompare(String(b.author||'').trim(),'pt-BR',{sensitivity:'base'})||String(a.title||'').localeCompare(String(b.title||''),'pt-BR',{sensitivity:'base'});
   if(sort==='edited-desc')return String(b.updatedAt||b.createdAt||'').localeCompare(String(a.updatedAt||a.createdAt||''))||String(b.id||'').localeCompare(String(a.id||''));
-  if(sort==='title')return String(a.title||'').localeCompare(String(b.title||''),'pt-BR');
+  if(sort==='title')return String(a.title||'').localeCompare(String(b.title||''),'pt-BR',{sensitivity:'base'});
   if(sort==='rating-desc')return Number(b.rating||0)-Number(a.rating||0)||String(a.title||'').localeCompare(String(b.title||''),'pt-BR');
   if(sort==='start-desc')return String(b.startDate||'').localeCompare(String(a.startDate||''))||String(a.title||'').localeCompare(String(b.title||''),'pt-BR');
   if(sort==='finish-desc')return String(b.completionDate||'').localeCompare(String(a.completionDate||''))||String(a.title||'').localeCompare(String(b.title||''),'pt-BR');
