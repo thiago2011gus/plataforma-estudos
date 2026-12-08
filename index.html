@@ -4480,7 +4480,8 @@ function studyMusicAlbumCarouselPointerUp(event){
  if(!Number.isFinite(start))return;
  const delta=event.clientX-start;
  if(Math.abs(delta)>42){
-  const list=document.getElementById('studyMusicAlbumList');if(list)list.dataset.suppressSlideClick='1';
+  const list=document.getElementById('studyMusicAlbumList');
+  if(list){list.dataset.suppressSlideClick='1';setTimeout(()=>{if(list.dataset.suppressSlideClick==='1')delete list.dataset.suppressSlideClick},450)}
   navigateStudyMusicAlbum(delta<0?1:-1);
  }
 }
