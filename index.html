@@ -4422,7 +4422,7 @@ function renderStudyMusicAlbums(){
   const stars='★'.repeat(rating)+'☆'.repeat(5-rating);
   const cover=x.cover&&/^https?:\/\//i.test(x.cover)?'<img src="'+escapeHtml(x.cover)+'" alt="Capa de '+escapeHtml(x.title||'álbum')+'" loading="lazy" onerror="this.parentElement.textContent=\'◉\'">':'<span aria-hidden="true">◉</span>';
   const link=x.url&&/^https?:\/\//i.test(x.url)?'<a class="music-album-carousel-spotify" href="'+escapeHtml(x.url)+'" target="_blank" rel="noopener noreferrer">Ouvir no Spotify ↗</a>':'';
-  return '<article class="music-album-carousel-slide" data-carousel-index="'+index+'" data-album-id="'+safeId+'" data-title="'+escapeHtml(x.title||'')+'" data-artist="'+escapeHtml(x.artist||'')+'" onclick="setStudyMusicAlbumIndex('+index+')" aria-label="'+escapeHtml((x.title||'Álbum')+' — '+(x.artist||'Artista'))+'">'+
+  return '<article class="music-album-carousel-slide" data-carousel-index="'+index+'" data-album-id="'+safeId+'" data-title="'+escapeHtml(x.title||'')+'" data-artist="'+escapeHtml(x.artist||'')+'" onclick="setStudyMusicAlbumIndex('+index+',true)" aria-label="'+escapeHtml((x.title||'Álbum')+' — '+(x.artist||'Artista'))+'">'+
    '<div class="music-album-carousel-cover" data-album-cover-id="'+safeId+'">'+cover+'</div>'+
    '<div class="music-album-carousel-info"><div class="music-album-carousel-title">'+escapeHtml(x.title||'Álbum sem título')+'</div><div class="music-album-carousel-artist">'+escapeHtml(x.artist||'Artista não informado')+'</div>'+
    '<div class="music-album-carousel-rating" aria-label="'+(rating?'Nota '+rating+' de 5':'Sem avaliação')+'"><span class="music-album-carousel-stars">'+stars+'</span><span class="music-album-carousel-rating-label">'+(rating?rating+'/5':'Sem nota')+'</span></div>'+
@@ -4458,9 +4458,9 @@ function updateStudyMusicAlbumCarousel(){
   const total=controls.querySelector('.music-album-carousel-position span');if(total)total.textContent=' / '+String(slides.length).padStart(2,'0');
  }
 }
-function setStudyMusicAlbumIndex(index){
+function setStudyMusicAlbumIndex(index,fromSlideClick){
  const list=document.getElementById('studyMusicAlbumList');if(!list)return;
- if(list.dataset.suppressSlideClick==='1'){delete list.dataset.suppressSlideClick;return}
+ if(fromSlideClick&&list.dataset.suppressSlideClick==='1'){delete list.dataset.suppressSlideClick;return}
  const slides=list.querySelectorAll('.music-album-carousel-slide');
  list.dataset.currentIndex=String(Math.max(0,Math.min(slides.length-1,Number(index)||0)));
  updateStudyMusicAlbumCarousel();
