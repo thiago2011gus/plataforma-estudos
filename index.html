@@ -516,6 +516,101 @@ body.dark .reading-stars span.filled{color:#f1b83b}
  .music-album-carousel-title{font-size:18px}
  .music-album-carousel-actions{gap:5px;margin-top:9px}
 }
+
+/* Leituras — biblioteca pessoal em estantes */
+.reading-grid{display:block;min-width:0}
+.reading-library-wall{position:relative;overflow:hidden;margin:4px 0 18px;padding:24px 20px 10px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#f1ede5 0%,#e9e2d6 56%,#e3dacd 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 28px rgba(60,43,25,.07)}
+.reading-library-wall-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:17px}
+.reading-library-eyebrow{font-size:9px;font-weight:800;letter-spacing:.2em;color:#8a765e}
+.reading-library-wall-head h3{margin:5px 0 3px;font-family:Georgia,serif;font-size:27px;font-weight:600;letter-spacing:-.035em;color:#41382f}
+.reading-library-wall-head p{margin:0;color:#807567;font-size:11px}
+.reading-library-wall-count{padding:6px 10px;border:1px solid rgba(105,82,55,.18);border-radius:20px;color:#75634f;font-size:10px;white-space:nowrap;background:rgba(255,255,255,.26)}
+.reading-bookshelf-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;gap:12px 18px;padding:12px 12px 0;min-height:220px}
+.reading-shelf-book{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;min-width:0;padding:0 5px 0;border:0;background:transparent;color:var(--text);cursor:pointer;text-align:center}
+.reading-shelf-book-object{position:relative;display:block;width:min(100%,128px);height:170px;perspective:700px;transition:transform .22s ease,filter .22s ease;filter:drop-shadow(3px 7px 6px rgba(48,34,20,.20))}
+.reading-shelf-book:hover .reading-shelf-book-object{transform:translateY(-7px) rotate(-1deg);filter:drop-shadow(5px 11px 8px rgba(48,34,20,.25))}
+.reading-shelf-book.is-selected .reading-shelf-book-object{transform:translateY(-8px);filter:drop-shadow(0 0 0 rgba(0,0,0,0))}
+.reading-shelf-cover{position:absolute;inset:0 5px 0 0;display:block;overflow:hidden;border-radius:2px 5px 5px 2px;background:#d5c9b5;box-shadow:inset 4px 0 7px rgba(0,0,0,.14),inset -1px 0 rgba(255,255,255,.5);transform:rotateY(-3deg);transform-origin:left center}
+.reading-shelf-cover-image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.reading-shelf-book-edge{position:absolute;top:2px;right:0;width:7px;height:calc(100% - 4px);border-radius:0 3px 3px 0;background:linear-gradient(90deg,#d0c7b7,#f1ede3 35%,#bdb19f);box-shadow:1px 1px 2px rgba(0,0,0,.2)}
+.reading-shelf-fallback{display:flex;flex-direction:column;justify-content:space-between;align-items:center;width:100%;height:100%;padding:13px 8px 11px;color:#fff;text-align:center;background:linear-gradient(155deg,#47666a,#203a40);border:1px solid rgba(255,255,255,.2);box-shadow:inset 7px 0 10px rgba(0,0,0,.16),inset -3px 0 6px rgba(255,255,255,.10)}
+.reading-shelf-fallback>span{font-size:7px;letter-spacing:.18em;opacity:.78}
+.reading-shelf-fallback strong{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-family:Georgia,serif;font-size:14px;line-height:1.22;font-weight:600;overflow-wrap:anywhere;text-shadow:0 1px 2px rgba(0,0,0,.2)}
+.reading-shelf-fallback small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:8px;line-height:1.3;opacity:.82}
+.reading-shelf-fallback i{width:45%;height:2px;background:rgba(255,255,255,.42);flex:none}
+.reading-book-tone-1{background:linear-gradient(155deg,#536d70,#293f42)}
+.reading-book-tone-2{background:linear-gradient(155deg,#96704f,#563f32)}
+.reading-book-tone-3{background:linear-gradient(155deg,#74708d,#39364f)}
+.reading-book-tone-4{background:linear-gradient(155deg,#8b5960,#4c3038)}
+.reading-book-tone-5{background:linear-gradient(155deg,#6b8060,#354632)}
+.reading-book-tone-6{background:linear-gradient(155deg,#647b98,#30435c)}
+.reading-shelf-book-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:100%;min-height:26px;font-size:10px;font-weight:750;line-height:1.25;color:#4f4539;overflow-wrap:anywhere}
+.reading-shelf-book-author{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;width:100%;font-size:9px;color:#877b6c}
+.reading-shelf-book-status{margin-top:1px;padding:3px 7px;border-radius:12px;background:rgba(255,255,255,.38);color:#6f5e4b;font-size:8px;font-weight:700}
+.reading-shelf-book.is-selected .reading-shelf-cover{outline:3px solid #b38a58;outline-offset:3px}
+.reading-shelf-book.is-selected .reading-shelf-book-title{color:#8b633c}
+.reading-shelf-book:focus-visible{outline:2px solid #8a6846;outline-offset:5px;border-radius:6px}
+.reading-bookshelf-plank{position:relative;height:13px;margin:8px 0 9px;border-radius:2px 2px 5px 5px;background:linear-gradient(180deg,#dfc6a4 0%,#c29d72 35%,#98704b 100%);box-shadow:0 5px 8px rgba(75,51,28,.20),0 8px 0 rgba(111,80,50,.10)}
+.reading-bookshelf-plank span{position:absolute;inset:1px 0 auto;height:2px;background:rgba(255,255,255,.48);border-radius:2px}
+.reading-feature-card{display:grid;grid-template-columns:154px minmax(0,1fr);gap:24px;align-items:start;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}
+.reading-feature-cover{position:relative;width:154px;aspect-ratio:2/3;overflow:hidden;border-radius:5px;background:var(--surface2);box-shadow:5px 8px 15px rgba(0,0,0,.18)}
+.reading-feature-cover-image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.reading-feature-cover-fallback{display:grid;place-items:center;width:100%;height:100%;font-family:Georgia,serif;font-size:56px;color:var(--muted);background:linear-gradient(145deg,var(--surface2),var(--surface))}
+.reading-feature-content{min-width:0}
+.reading-feature-kicker{font-size:9px;letter-spacing:.16em;font-weight:800;color:var(--muted)}
+.reading-feature-content h3{margin:8px 0 4px;font-family:Georgia,serif;font-size:clamp(21px,2.8vw,30px);line-height:1.15;letter-spacing:-.025em;color:var(--text);overflow-wrap:anywhere}
+.reading-feature-author{font-size:14px;color:var(--muted)}
+.reading-feature-rating{display:flex;align-items:center;gap:9px;margin-top:12px}
+.reading-feature-stars span{font-size:21px}
+.reading-feature-rating>span:last-child{font-size:11px;color:var(--muted);font-weight:650}
+.reading-feature-category{margin-top:9px;font-size:10px;color:var(--muted)}
+.reading-feature-progress{max-width:620px;margin-top:16px}
+.reading-feature-progress .reading-progress{margin:0 0 7px;height:7px}
+.reading-feature-content>.reading-detail-line{margin-top:12px}
+.reading-feature-content .reading-detail-notes{margin-top:13px;padding:11px 13px;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;background:var(--surface2);font-size:11px}
+.reading-feature-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.reading-feature-actions .btn{font-size:11px;padding:9px 12px}
+.reading-feature-actions .small-btn{font-size:10px;padding:8px 10px}
+body.dark .reading-library-wall{background:linear-gradient(145deg,#292722 0%,#332e27 55%,#28241f 100%);border-color:#51483d;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+body.dark .reading-library-eyebrow{color:#c4a982}
+body.dark .reading-library-wall-head h3{color:#eee3d2}
+body.dark .reading-library-wall-head p,body.dark .reading-library-wall-count{color:#c0b29e}
+body.dark .reading-shelf-book-title{color:#e4d7c6}
+body.dark .reading-shelf-book-author{color:#b3a38f}
+body.dark .reading-shelf-book-status{color:#e5d4bd;background:rgba(255,255,255,.10)}
+body.dark .reading-shelf-book.is-selected .reading-shelf-book-title{color:#e0b77f}
+body.dark .reading-bookshelf-plank{background:linear-gradient(180deg,#80684e 0%,#5e4937 40%,#403024 100%);box-shadow:0 5px 8px rgba(0,0,0,.36),0 8px 0 rgba(0,0,0,.14)}
+@media(max-width:680px){
+ .reading-library-wall{padding:18px 10px 8px;border-radius:14px}
+ .reading-library-wall-head h3{font-size:23px}
+ .reading-bookshelf-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px 7px;padding:9px 3px 0;min-height:170px}
+ .reading-shelf-book{padding:0 2px}
+ .reading-shelf-book-object{height:125px;width:min(100%,88px)}
+ .reading-shelf-fallback{padding:9px 5px 7px}
+ .reading-shelf-fallback strong{font-size:10px}
+ .reading-shelf-fallback>span{font-size:6px}
+ .reading-shelf-fallback small{font-size:7px}
+ .reading-shelf-book-title{font-size:8px;min-height:22px}
+ .reading-shelf-book-author{font-size:7px}
+ .reading-shelf-book-status{font-size:7px;padding:2px 5px}
+ .reading-feature-card{grid-template-columns:94px minmax(0,1fr);gap:14px;padding:14px}
+ .reading-feature-cover{width:94px}
+ .reading-feature-content h3{font-size:20px}
+ .reading-feature-author{font-size:12px}
+ .reading-feature-stars span{font-size:16px}
+ .reading-feature-actions{gap:6px;margin-top:13px;padding-top:11px}
+ .reading-feature-actions .btn,.reading-feature-actions .small-btn{font-size:9px;padding:7px 8px}
+}
+@media(max-width:390px){
+ .reading-bookshelf-row{gap:10px 4px}
+ .reading-shelf-book-object{height:112px;width:min(100%,76px)}
+ .reading-feature-card{grid-template-columns:78px minmax(0,1fr);gap:11px;padding:11px}
+ .reading-feature-cover{width:78px}
+ .reading-feature-content h3{font-size:18px}
+ .reading-feature-rating{gap:5px}
+ .reading-feature-stars span{font-size:14px}
+ .reading-feature-actions{grid-column:1/-1}
+}
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -2230,20 +2325,51 @@ function renderReadings(){
   return String(b.createdAt||'').localeCompare(String(a.createdAt||''))||String(b.id||'').localeCompare(String(a.id||''));
  });
  const count=document.getElementById('readingLibraryCount');if(count)count.textContent=list.length+' de '+all.length+' livro'+(all.length===1?'':'s');
- if(!list.length){g.innerHTML='<div class="card reading-empty">'+(all.length?'Nenhum livro corresponde à busca e aos filtros.':'Sua biblioteca está vazia. Adicione uma leitura para começar.')+'</div>';return}
- g.innerHTML=list.map(r=>{
-  const p=readingProgress(r),id=escapeHtml(String(r.id)),cover=String(r.coverUrl||'').trim(),author=String(r.author||'').trim(),country=readingCountryLabel(r),rating=Number(r.rating)||0;
-  const coverMarkup=cover
-   ?'<div class="reading-cover"><img src="'+escapeHtml(cover)+'" alt="Capa de '+escapeHtml(r.title)+'" loading="lazy" onerror="this.style.display=&#39;none&#39;;this.nextElementSibling.style.display=&#39;grid&#39;"><div class="reading-cover-placeholder" style="display:none"> <span>'+escapeHtml((r.title||'L').slice(0,1).toUpperCase())+'</span></div></div>'
-   :'<div class="reading-cover reading-cover-placeholder"><span>'+escapeHtml((r.title||'L').slice(0,1).toUpperCase())+'</span></div>';
-  const dates=(r.startDate||r.completionDate)?'<div class="reading-detail-line">'+(r.startDate?'<span><b>Início</b> '+readingDateDisplay(r.startDate)+'</span>':'')+(r.completionDate?'<span><b>Término</b> '+readingDateDisplay(r.completionDate)+'</span>':'')+'</div>':'';
-  const authorPlace=country?'<div class="reading-detail-line"><span><b>Origem do autor</b> '+escapeHtml(country)+'</span></div>':'';
-  const collectionInfo=r.collection?'<div class="reading-detail-line"><span><b>Coleção / série</b> '+escapeHtml(r.collection)+'</span></div>':'';
-  const formatInfo='<div class="reading-detail-line"><span><b>Formato</b> '+escapeHtml(r.format||'Não informado')+'</span><span><b>Categoria</b> '+escapeHtml(r.category||'Outro')+'</span></div>';
-  const notes=r.notes?'<div class="reading-detail-notes">'+escapeHtml(r.notes)+'</div>':'';
-  return '<article class="card reading-card compact-reading-card"><div class="reading-card-main">'+coverMarkup+'<div class="reading-card-info"><div class="reading-card-title-row"><div class="reading-title" title="'+escapeHtml(r.title)+'">'+escapeHtml(r.title)+'</div><span class="reading-badge">'+({want:'Quero ler',reading:'Lendo',paused:'Pausado',done:'Concluído'}[r.status]||'Lendo')+'</span></div>'+(author?'<div class="reading-author">'+escapeHtml(author)+'</div>':'<div class="reading-author reading-author-empty">Autor não informado</div>')+'<div class="reading-rating-line">'+readingStarsHTML(rating)+'<span class="reading-rating-value">'+(rating?rating+'/5':'—')+'</span></div><div class="reading-category-chip">'+escapeHtml(r.category||'Outro')+'</div></div></div><div class="reading-progress"><div style="width:'+p+'%"></div></div><div class="reading-progress-info"><span>'+p.toFixed(0)+'% lido</span><span>'+(r.progressMode==='pages'?escapeHtml((r.current||0)+' / '+(r.total||0)+' páginas'):escapeHtml(r.format==='Kindle'?(r.kindlePage?'Pág. Kindle '+r.kindlePage:'Kindle'):(r.format||'Percentual')))+'</span></div><div class="reading-card-actions"><button class="small-btn reading-session-shortcut" type="button" onclick="startReadingSessionForBook(&quot;'+id+'&quot;)">▶ Sessão</button><button class="small-btn" type="button" onclick="openReadingModal(&quot;'+id+'&quot;)">Editar</button><details class="reading-card-details"><summary>Detalhes</summary><div class="reading-details-content">'+formatInfo+authorPlace+collectionInfo+dates+notes+'<div class="reading-detail-actions"><button class="small-btn" type="button" onclick="openReadingProgressModal(&quot;'+id+'&quot;)">Atualizar progresso</button><button class="small-btn" type="button" onclick="addReadingDiary(&quot;'+id+'&quot;)">+ Diário</button></div></div></details></div></article>';
- }).join('');
+ if(!list.length){
+  g.innerHTML='<div class="card reading-empty">'+(all.length?'Nenhum livro corresponde à busca e aos filtros.':'Sua biblioteca está vazia. Adicione uma leitura para começar.')+'</div>';
+  g.dataset.selectedBookId='';
+  return;
+ }
+ const priorSelected=g.dataset.selectedBookId||'';
+ const selected=list.find(r=>String(r.id)===priorSelected)||list[0];
+ g.dataset.selectedBookId=String(selected.id);
+ const statusLabels={want:'Quero ler',reading:'Lendo',paused:'Pausado',done:'Concluído'};
+ const tones=['reading-book-tone-1','reading-book-tone-2','reading-book-tone-3','reading-book-tone-4','reading-book-tone-5','reading-book-tone-6'];
+ const makeShelfBook=(r,index)=>{
+  const id=escapeHtml(String(r.id)),title=String(r.title||'Livro sem título'),author=String(r.author||'Autor não informado'),cover=String(r.coverUrl||'').trim(),tone=tones[index%tones.length],status=statusLabels[r.status]||'Lendo';
+  const fallback='<div class="reading-shelf-fallback '+tone+'"><span>'+escapeHtml((r.category||'LEITURA').toLocaleUpperCase('pt-BR'))+'</span><strong>'+escapeHtml(title)+'</strong><small>'+escapeHtml(author)+'</small><i></i></div>';
+  const visual=fallback+(cover?'<img class="reading-shelf-cover-image" src="'+escapeHtml(cover)+'" alt="Capa de '+escapeHtml(title)+'" loading="lazy" onerror="this.remove()">':'');
+  return '<button type="button" class="reading-shelf-book'+(String(r.id)===String(selected.id)?' is-selected':'')+'" data-reading-id="'+id+'" onclick="selectReadingBook(this.dataset.readingId)" aria-pressed="'+(String(r.id)===String(selected.id)?'true':'false')+'" aria-label="Selecionar '+escapeHtml(title)+'">'+
+   '<span class="reading-shelf-book-object"><span class="reading-shelf-cover">'+visual+'</span><span class="reading-shelf-book-edge"></span></span>'+
+   '<span class="reading-shelf-book-title">'+escapeHtml(title)+'</span><span class="reading-shelf-book-author">'+escapeHtml(author)+'</span><span class="reading-shelf-book-status">'+escapeHtml(status)+'</span></button>';
+ };
+ const shelves=[];
+ for(let i=0;i<list.length;i+=4)shelves.push('<div class="reading-bookshelf-row">'+list.slice(i,i+4).map((r,j)=>makeShelfBook(r,i+j)).join('')+'</div><div class="reading-bookshelf-plank" aria-hidden="true"><span></span></div>');
+ const p=readingProgress(selected),rating=Number(selected.rating)||0,id=escapeHtml(String(selected.id)),author=String(selected.author||'Autor não informado'),country=readingCountryLabel(selected),cover=String(selected.coverUrl||'').trim();
+ const selectedFallback='<div class="reading-feature-cover-fallback">'+escapeHtml((selected.title||'L').slice(0,1).toUpperCase())+'</div>';
+ const selectedCover=selectedFallback+(cover?'<img class="reading-feature-cover-image" src="'+escapeHtml(cover)+'" alt="Capa de '+escapeHtml(selected.title||'livro')+'" loading="lazy" onerror="this.remove()">':'');
+ const progressLabel=selected.progressMode==='pages'?escapeHtml((selected.current||0)+' / '+(selected.total||0)+' páginas'):escapeHtml(selected.format==='Kindle'?(selected.kindlePage?'Pág. Kindle '+selected.kindlePage:'Kindle'):(selected.format||'Percentual'));
+ const dates=(selected.startDate||selected.completionDate)?'<div class="reading-detail-line">'+(selected.startDate?'<span><b>Início</b> '+readingDateDisplay(selected.startDate)+'</span>':'')+(selected.completionDate?'<span><b>Término</b> '+readingDateDisplay(selected.completionDate)+'</span>':'')+'</div>':'';
+ const authorPlace=country?'<div class="reading-detail-line"><span><b>Origem do autor</b> '+escapeHtml(country)+'</span></div>':'';
+ const collectionInfo=selected.collection?'<div class="reading-detail-line"><span><b>Coleção / série</b> '+escapeHtml(selected.collection)+'</span></div>':'';
+ const formatInfo='<div class="reading-detail-line"><span><b>Formato</b> '+escapeHtml(selected.format||'Não informado')+'</span><span><b>Categoria</b> '+escapeHtml(selected.category||'Outro')+'</span></div>';
+ const notes=selected.notes?'<div class="reading-detail-notes">'+escapeHtml(selected.notes)+'</div>':'';
+ g.innerHTML='<section class="reading-library-wall"><div class="reading-library-wall-head"><div><div class="reading-library-eyebrow">BIBLIOTECA PESSOAL</div><h3>Minha estante</h3><p>Escolha um livro na prateleira para ver sua ficha de leitura.</p></div><div class="reading-library-wall-count">'+list.length+' '+(list.length===1?'livro':'livros')+'</div></div>'+shelves.join('')+'</section>'+
+  '<section class="reading-feature-card"><div class="reading-feature-cover">'+selectedCover+'</div><div class="reading-feature-content"><div class="reading-feature-kicker">LIVRO SELECIONADO · '+escapeHtml(statusLabels[selected.status]||'Lendo').toLocaleUpperCase('pt-BR')+'</div><h3>'+escapeHtml(selected.title||'Livro sem título')+'</h3><div class="reading-feature-author">'+escapeHtml(author)+'</div><div class="reading-feature-rating">'+readingStarsHTML(rating,'reading-feature-stars')+'<span>'+(rating?rating+'/5':'Ainda sem avaliação')+'</span></div>'+
+  '<div class="reading-feature-category">'+escapeHtml(selected.category||'Outro')+(country?' · '+escapeHtml(country):'')+'</div>'+
+  '<div class="reading-feature-progress"><div class="reading-progress"><div style="width:'+p+'%"></div></div><div class="reading-progress-info"><span>'+p.toFixed(0)+'% lido</span><span>'+progressLabel+'</span></div></div>'+
+  (dates+collectionInfo+formatInfo)+notes+
+  '<div class="reading-feature-actions"><button class="btn btn-primary reading-session-shortcut" type="button" onclick="startReadingSessionForBook(&quot;'+id+'&quot;)">▶ Iniciar leitura</button><button class="btn btn-secondary" type="button" onclick="openReadingModal(&quot;'+id+'&quot;)">Editar livro</button><button class="small-btn" type="button" onclick="openReadingProgressModal(&quot;'+id+'&quot;)">Atualizar progresso</button><button class="small-btn" type="button" onclick="addReadingDiary(&quot;'+id+'&quot;)">+ Diário</button></div>'+
+  '</div></section>';
 }
+function selectReadingBook(id){
+ const g=document.getElementById('readingGrid');if(!g)return;
+ g.dataset.selectedBookId=String(id||'');
+ renderReadings();
+ const feature=g.querySelector('.reading-feature-card');
+ if(feature)feature.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
 function openReadingModal(id=null){
  const r=id?getReadings().find(x=>x.id===id):null;
  document.body.insertAdjacentHTML('beforeend','<div class="modal-backdrop open" id="readingModal"><div class="modal reading-editor-modal"><h3>'+(r?'Editar leitura':'Nova leitura')+'</h3><p>Cadastre qualquer livro ou leitura.</p><div class="reading-modal-grid"><label>Título<input class="input" id="readingTitle" value="'+escapeHtml(r?.title||'')+'"></label><label>Autor<input class="input" id="readingAuthor" value="'+escapeHtml(r?.author||'')+'"></label><label>País do autor<input class="input" id="readingAuthorCountry" value="'+escapeHtml(r?.authorCountry||'')+'" placeholder="Ex.: Brasil, Nigéria, Japão" oninput="updateReadingAuthorCountry()"></label><label id="readingAuthorStateField" class="reading-field-hidden">Estado (autor brasileiro)<select class="select" id="readingAuthorState"><option value="">Selecione o estado</option><option>Acre</option><option>Alagoas</option><option>Amapá</option><option>Amazonas</option><option>Bahia</option><option>Ceará</option><option>Distrito Federal</option><option>Espírito Santo</option><option>Goiás</option><option>Maranhão</option><option>Mato Grosso</option><option>Mato Grosso do Sul</option><option>Minas Gerais</option><option>Pará</option><option>Paraíba</option><option>Paraná</option><option>Pernambuco</option><option>Piauí</option><option>Rio de Janeiro</option><option>Rio Grande do Norte</option><option>Rio Grande do Sul</option><option>Rondônia</option><option>Roraima</option><option>Santa Catarina</option><option>São Paulo</option><option>Sergipe</option><option>Tocantins</option></select></label><label class="full">Capa do livro (opcional)<input class="input" id="readingCoverUrl" type="url" value="'+escapeHtml(r?.coverUrl||'')+'" placeholder="https://..."><span class="reading-helper">Cole um link direto para a imagem da capa. Sem link, o Study usa uma capa ilustrada.</span></label><div class="reading-rating-field full"><label>Avaliação pessoal</label><input id="readingRating" type="hidden" value="'+Number(r?.rating||0)+'"><div class="reading-rating-control" id="readingRatingControl" role="radiogroup" aria-label="Avaliação de uma a cinco estrelas">'+[1,2,3,4,5].map(n=>'<button type="button" class="reading-rating-star" data-rating="'+n+'" aria-label="Avaliar '+n+' de 5 estrelas" aria-pressed="false" onclick="setReadingRating('+n+')">★</button>').join('')+'<span id="readingRatingLabel" class="reading-rating-label">Sem avaliação</span></div></div><div class="reading-category-field"><label for="readingCategory">Categoria</label><div class="reading-category-select-row"><select class="select" id="readingCategory"></select><button class="small-btn" type="button" onclick="addReadingCategory()">+ Categoria</button></div></div><label>Coleção / série (opcional)<input class="input" id="readingCollection" value="'+escapeHtml(r?.collection||'')+'" placeholder="Ex.: Fundação, Harry Potter"><span class="reading-helper">Agrupe livros que fazem parte da mesma série ou coleção.</span></label><label class="reading-format-field">Formato<select class="select" id="readingFormat"><option>Kindle</option><option>Livro físico</option><option>PDF/e-book</option><option>Audiobook</option></select></label><label>Status<select class="select" id="readingStatus" onchange="updateReadingDateFields()"><option value="want">Quero ler</option><option value="reading">Lendo</option><option value="paused">Pausado</option><option value="done">Concluído</option></select></label><label>Data de início<input class="input" id="readingStartDate" type="date" value="'+escapeHtml(r?.startDate||'')+'"><span class="reading-helper">Quando você começou a leitura.</span></label><label>Data de término<input class="input" id="readingCompletionDate" type="date" value="'+escapeHtml(r?.completionDate||'')+'"><span class="reading-helper">Preenchida ao concluir; você pode ajustar.</span></label><label>Acompanhamento<select class="select" id="readingMode"><option value="pages">Páginas</option><option value="percent">Percentual</option></select></label><label class="reading-pages-field" id="readingTotalField">Total de páginas<input class="input" id="readingTotal" type="number" value="'+(r?.total||'')+'"></label><label class="reading-pages-field" id="readingCurrentField">Página atual<input class="input" id="readingCurrent" type="number" value="'+(r?.current||'')+'"></label><label class="reading-percent-field reading-field-hidden" id="readingPercentField">Progresso atual<div class="reading-progress-input"><input class="input" id="readingPercent" type="number" min="0" max="100" step="1" value="'+(r?.progress||0)+'"><span class="reading-progress-unit">%</span></div></label><label class="reading-kindle-field reading-field-hidden" id="readingKindlePageField">Página no Kindle (quando exibida)<input class="input" id="readingKindlePage" type="number" min="0" value="'+(r?.kindlePage||'')+'"><span class="reading-helper">Registre o número de página que aparece no seu Kindle.</span></label><label class="reading-kindle-field reading-field-hidden" id="readingKindlePositionField">Posição atual<input class="input" id="readingPosition" type="number" min="0" value="'+(r?.position||'')+'"><span class="reading-helper">A posição do Kindle é um indicador separado do número da página.</span></label><label class="full">Observações<textarea class="input" id="readingNotes" rows="3">'+escapeHtml(r?.notes||'')+'</textarea></label></div><div class="modal-actions"><button class="btn btn-secondary" onclick="document.getElementById(\'readingModal\').remove()">Cancelar</button><button class="btn btn-primary" onclick="saveReadingModal(\''+(id||'')+'\')">Salvar</button></div></div></div>');
